@@ -1,40 +1,139 @@
-/* 기본 웹폰트 적용 (Tailwind 설정에서 처리하므로 추가 폰트 CSS 불필요) */
+/* ===================================
+   Coffee Trend AI Dashboard — 스타일시트
+   ===================================
+   왜: Tailwind CDN만으로 커버 못 하는 커스텀 애니메이션,
+   그림자, 호버 효과를 여기서 관리한다.
+*/
 
-/* 그림자 및 애니메이션 유틸리티 (미니멀 SaaS 스타일) */
+/* ---------- 기본 스크롤바 (크로미움 전용) ---------- */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.12);
+  border-radius: 99px;
+}
+
+/* ---------- 그림자 & 호버 유틸리티 ---------- */
 .shadow-minimal {
   box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.04);
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
-
 .hover-minimal:hover {
   transform: translateY(-4px);
   box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.08);
 }
 
-/* 텍스트 줄임 처리 */
+/* ---------- 텍스트 줄임 ---------- */
 .line-clamp-2 {
   display: -webkit-box;
   -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;  
+  -webkit-box-orient: vertical;
   overflow: hidden;
 }
-
 .line-clamp-3 {
   display: -webkit-box;
   -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;  
+  -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
-/* 썸네일 호버 효과 */
+/* ---------- 비디오 썸네일 호버 ---------- */
 .thumbnail-container {
   overflow: hidden;
 }
-
 .thumbnail-container img {
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
-
 .video-card:hover .thumbnail-container img {
   transform: scale(1.08);
+}
+
+/* ---------- 카드 등장 애니메이션 ---------- */
+/* 왜: 데이터가 로드된 후 카드들이 순차적으로 나타나면
+   사용자에게 "살아있는" 느낌을 준다. */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease-out both;
+}
+
+/* ---------- 다단계 로딩 상태 ---------- */
+/* 왜: API 호출이 10~20초 걸리므로, 단순 스피너 대신
+   진행 단계를 보여줘야 사용자가 이탈하지 않는다. */
+@keyframes pulse-gentle {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+.loading-step {
+  opacity: 0.4;
+  transition: opacity 0.4s ease, color 0.4s ease;
+}
+.loading-step.active {
+  opacity: 1;
+  animation: pulse-gentle 1.5s ease-in-out infinite;
+}
+.loading-step.done {
+  opacity: 1;
+  animation: none;
+}
+
+/* ---------- 리프레시 버튼 스피너 ---------- */
+.btn-loading .btn-icon {
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.btn-loading {
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+/* ---------- 에러 박스 흔들림 ---------- */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+.animate-shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+/* ---------- 푸터 ---------- */
+.footer-gradient {
+  background: linear-gradient(180deg, transparent 0%, rgba(62, 39, 35, 0.02) 100%);
+}
+
+/* ---------- 조회수 뱃지 ---------- */
+.view-badge {
+  background: linear-gradient(135deg, #FF6B6B 0%, #EE5A24 100%);
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 99px;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- 반응형 보정 ---------- */
+@media (max-width: 640px) {
+  /* 모바일에서 카드 간격 좁히기 */
+  .video-card .p-6 {
+    padding: 1rem;
+  }
 }
